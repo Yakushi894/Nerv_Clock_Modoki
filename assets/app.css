@@ -12,6 +12,8 @@
   --color-ribbon-2: #ffe680;
   --color-ribbon-3: #92c553;
   --color-ribbon-4: #96bef1;
+  --color-nerv: #ff5a00;
+  --font-display: "YashimaUser", "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho", "MS PMincho", serif;
   --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", "Meiryo", "IPAGothic", "Noto Sans CJK JP", sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Consolas", monospace;
   --radius: 2px;
@@ -67,10 +69,31 @@ html, body { height: 100%; }
 
 .eva-scan,
 .eva-vignette,
-.eva-ribbon {
+.eva-ribbon,
+.eva-hazard {
   pointer-events: none;
   position: absolute;
   inset: 0;
+}
+
+.eva-hazard {
+  z-index: 9;
+  inset: 0 0 auto 0;
+  height: 6px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-amber) 0 14px,
+    #000 14px 28px
+  );
+  opacity: 0.85;
+}
+
+.eva-root.is-danger .eva-hazard {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-danger) 0 14px,
+    #000 14px 28px
+  );
 }
 
 .eva-scan {
@@ -289,6 +312,29 @@ html, body { height: 100%; }
   pointer-events: none;
 }
 
+.eva-stage::before,
+.eva-stage::after {
+  content: "";
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  z-index: 2;
+}
+
+.eva-stage::before {
+  top: 10px;
+  left: calc(var(--ribbon-w) + 10px);
+  border-top: 2px solid color-mix(in srgb, var(--color-amber) 65%, transparent);
+  border-left: 2px solid color-mix(in srgb, var(--color-amber) 65%, transparent);
+}
+
+.eva-stage::after {
+  right: 10px;
+  bottom: 10px;
+  border-right: 2px solid color-mix(in srgb, var(--color-amber) 65%, transparent);
+  border-bottom: 2px solid color-mix(in srgb, var(--color-amber) 65%, transparent);
+}
+
 .eva-stage-head {
   display: flex;
   flex-direction: column;
@@ -298,10 +344,37 @@ html, body { height: 100%; }
 
 .eva-kicker {
   margin: 0;
+  font-family: var(--font-display);
   font-weight: 900;
   font-size: clamp(1.35rem, 4.2vw, 2.6rem);
   letter-spacing: 0.18em;
   text-shadow: var(--eva-glow);
+}
+
+.eva-sub,
+.eva-nerv,
+.eva-chip {
+  font-family: var(--font-display);
+}
+
+.eva-hudline {
+  margin: 2px 0 8px;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(0.8rem, 2vw, 1.05rem);
+  letter-spacing: 0.34em;
+  color: var(--color-nerv);
+  text-shadow: 0 0 8px color-mix(in srgb, var(--color-nerv) 65%, transparent);
+}
+
+.eva-hudline-en {
+  font-family: var(--font-mono);
+  font-size: 0.58em;
+  letter-spacing: 0.22em;
+  color: var(--color-label);
 }
 
 .eva-sub {
@@ -667,6 +740,8 @@ a.eva-chip {
 
 .eva-boot li {
   text-shadow: var(--eva-glow);
+  font-family: var(--font-display);
+  letter-spacing: 0.2em;
 }
 
 @media (min-width: 600px) {

@@ -11,7 +11,7 @@ $host = $_SERVER['HTTP_HOST'] ?? '';
 $path = strtok($_SERVER['REQUEST_URI'] ?? '/', '?') ?: '/';
 $shareUrl = ($https ? 'https' : 'http') . '://' . $host . $path;
 $shareHref = 'https://twitter.com/intent/tweet?text=' . rawurlencode('ヤシマ作戦クロック') . '&url=' . rawurlencode($shareUrl);
-$assetV = '20260904i';
+$assetV = '20261127v2';
 $fontCss = font_face_css(discover_fonts());
 
 header('Content-Type: text/html; charset=utf-8');
@@ -38,6 +38,7 @@ header('Cache-Control: no-store');
     <div class="eva-scan"></div>
     <div class="eva-vignette"></div>
     <div class="eva-ribbon" aria-hidden="true"></div>
+    <div class="eva-hazard" aria-hidden="true"></div>
 
     <div class="eva-boot" id="boot">
       <svg class="nerv-mark" viewBox="0 0 48 48" aria-hidden="true">
@@ -89,6 +90,10 @@ header('Cache-Control: no-store');
             <p class="eva-sub">
               <span id="subJp">日本標準時 (JST)</span>
               <span class="eva-en" id="subEn">JST  UTC+9</span>
+            </p>
+            <p class="eva-hudline" aria-hidden="true">
+              <span>作戦遂行中</span>
+              <span class="eva-hudline-en">OPERATION IN PROGRESS</span>
             </p>
           </div>
         </div>
